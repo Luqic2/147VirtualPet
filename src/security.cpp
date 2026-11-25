@@ -453,7 +453,7 @@ void pollConsole() {
 // ============================================================================================
 
 void setup() {
-  iotStartSerial("Lab 6: Harden It");
+  iotStartSerial("Virtual Pet");
   iotInitI2C();   // default 100 kHz: the ATECC608A wake-up pulse relies on it
   iotInitSPI();
   iotInitDisplay();
@@ -462,47 +462,48 @@ void setup() {
   bmpOk = bmp.begin(IoTPins::BMP280_ADDR);
   Serial.println(bmpOk ? "BMP280 OK at 0x76" : "BMP280 not found (temp/pressure will be null)");
   petBegin();
+  Serial.println("starting pet");
 
-  initSecureElement();
+  // initSecureElement();
 
-  uint64_t chip = ESP.getEfuseMac();
-  char idbuf[32];
-  snprintf(idbuf, sizeof idbuf, "iot-%s-%08lX", TEAM_ID, (unsigned long)(chip & 0xFFFFFFFF));
-  clientId = idbuf;
+  // uint64_t chip = ESP.getEfuseMac();
+  // char idbuf[32];
+  // snprintf(idbuf, sizeof idbuf, "iot-%s-%08lX", TEAM_ID, (unsigned long)(chip & 0xFFFFFFFF));
+  // clientId = idbuf;
 
-  Serial.println("Type PROVISION (new credentials) or FORGET (erase) within 3 s...");
-  iotDisplayLines("Lab 6 harden", "PROVISION/FORGET?", "(3 s, Serial)");
-  String cmd = iotReadLine(3000);
-  cmd.toUpperCase();
-  if (cmd == "FORGET") forgetCredentials();
+  // Serial.println("Type PROVISION (new credentials) or FORGET (erase) within 3 s...");
+  // // iotDisplayLines("Pet", "PROVISION/FORGET?", "(3 s, Serial)");
+  // String cmd = iotReadLine(3000);
+  // cmd.toUpperCase();
+  // if (cmd == "FORGET") forgetCredentials();
 
-  bool haveCreds = loadCredentials();
-  if (cmd == "PROVISION" || !haveCreds) {
-    if (!haveCreds) Serial.println("No credentials in NVS yet.");
-    iotDisplayLines("Lab 6 harden", "Provisioning:", "use Serial Monitor");
-    runProvisioning();
-  } else {
-    Serial.println("Credentials loaded from NVS:");
-    printCredentials();
-  }
+  // bool haveCreds = loadCredentials();
+  // if (cmd == "PROVISION" || !haveCreds) {
+  //   if (!haveCreds) Serial.println("No credentials in NVS yet.");
+  //   iotDisplayLines("Virtual", "Provisioning:", "use Serial Monitor");
+  //   runProvisioning();
+  // } else {
+  //   Serial.println("Credentials loaded from NVS:");
+  //   printCredentials();
+  // }
 
-  WiFi.mode(WIFI_STA);
-  configureMqtt();
-  printHelp();
+  // WiFi.mode(WIFI_STA);
+  // configureMqtt();
+  // printHelp();
 }
 
 void loop() {
-  pollConsole();
-  maintainWiFi();
-  maintainMqtt();
-  mqtt.loop();
+  // pollConsole();
+  // maintainWiFi();
+  // maintainMqtt();
+  // mqtt.loop();
 
-  static uint32_t lastPub = 0;
-  if (iotEvery(PERIOD_MS, lastPub)) {
-    if (mqtt.connected()) {
-      if (publishTelemetry()) pubOk++; else pubFail++;
-    }
-  }
+  // static uint32_t lastPub = 0;
+  // if (iotEvery(PERIOD_MS, lastPub)) {
+  //   if (mqtt.connected()) {
+  //     if (publishTelemetry()) pubOk++; else pubFail++;
+  //   }
+  // }
 
   static uint32_t lastPetSample = millis() - 5000;
   static float petTemperatureF = 0.0f;

@@ -47,7 +47,7 @@ inline bool iotInitDisplay() {
     display.setTextSize(1);
     display.setTextColor(SSD1306_WHITE);
     display.setCursor(0, 0);
-    display.println("IoT Kit");
+    // display.println("IoT Kit");
     display.display();
   }
   if (secondStarted) {

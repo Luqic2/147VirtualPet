@@ -11,7 +11,6 @@ constexpr uint32_t BUTTON_DEBOUNCE_MS = 35;
 constexpr uint32_t PET_MOOD_MS = 3500;
 constexpr uint32_t ACTION_MESSAGE_MS = 1200;
 constexpr float COLD_TEMPERATURE_F = 64.4f;
-constexpr float SAD_TEMPERATURE_F = 80.6f;
 constexpr float HOT_TEMPERATURE_F = 86.0f;
 
 struct Button {
@@ -38,7 +37,6 @@ uint32_t actionMessageUntil = 0;
 enum class Mood {
   Idle,
   Happy,
-  Sad,
   Exhausted,
   Cold,
   Sleeping
@@ -72,7 +70,6 @@ Mood currentMood(uint32_t now) {
   }
   if (isSleeping) return Mood::Sleeping;
   if (!currentTemperatureAvailable) return Mood::Idle;
-  if (currentTemperatureF >= SAD_TEMPERATURE_F) return Mood::Sad;
   if (hasBeenPetted && now - lastPetAt < PET_MOOD_MS) return Mood::Happy;
   return Mood::Idle;
 }
@@ -80,7 +77,6 @@ Mood currentMood(uint32_t now) {
 const char* moodLabel(Mood mood) {
   switch (mood) {
     case Mood::Happy: return "HAPPY";
-    case Mood::Sad: return "SAD";
     case Mood::Exhausted: return "EXHAUSTED";
     case Mood::Cold: return "COLD";
     case Mood::Sleeping: return "SLEEPING";
@@ -156,8 +152,7 @@ void drawFace(Adafruit_SSD1306& display, Mood mood) {
 
   display.fillCircle(59, 28, 1, SSD1306_WHITE);
   display.fillCircle(69, 28, 1, SSD1306_WHITE);
-  if (mood == Mood::Sad || mood == Mood::Cold ||
-      mood == Mood::Exhausted) {
+  if (mood == Mood::Cold || mood == Mood::Exhausted) {
     display.drawLine(59, 37, 62, 34, SSD1306_WHITE);
     display.drawLine(62, 34, 66, 34, SSD1306_WHITE);
     display.drawLine(66, 34, 69, 37, SSD1306_WHITE);
@@ -210,7 +205,6 @@ void drawPetScreen(uint32_t now) {
     display.print("A little chilly");
   } else if (mood == Mood::Idle) {
     display.setCursor(13, 57);
-    display.print("Check temperature");
   } else {
     display.setCursor(20, 57);
     display.print("Use petometer");
@@ -244,9 +238,9 @@ void drawPetometerScreen(uint32_t now) {
   if (actionMessage != nullptr && now < actionMessageUntil) {
     display.print(actionMessage);
   } else {
-    display.print("B1 confirm");
+    
     display.setCursor(0, 50);
-    display.print("B2 cancel");
+    display.print("B1 confirm, B2 cancel");
   }
   display.display();
 }
