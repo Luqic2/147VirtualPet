@@ -26,10 +26,22 @@ class SerialLogger : public Print {
       Serial.println("ERROR: Could not open the serial log file.");
       return false;
     }
+    logging_ = true;
     return true;
   }
 
   const char* path() const { return path_; }
+
+   // Stop logging and safely close the file
+  void stop() {
+    if (file_) {
+      file_.flush();
+      file_.close();
+    }
+
+    logging_ = false;
+    Serial.println("Serial logging stopped.");
+  }
 
   size_t write(uint8_t value) override {
     const size_t serialWritten = Serial.write(value);
@@ -55,6 +67,7 @@ class SerialLogger : public Print {
   File file_;
   char path_[32] = {};
   bool writeFailed_ = false;
+  bool logging_ = false;
 };
 
 extern SerialLogger SerialLog;

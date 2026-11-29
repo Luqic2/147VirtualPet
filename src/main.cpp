@@ -330,7 +330,8 @@ bool publishTelemetry() {
 
   char temp[16] = "null", press[16] = "null";
   if (bmpOk) {
-    snprintf(temp,  sizeof temp,  "%.2f", bmp.readTemperature());
+    snprintf(temp, sizeof temp, "%.2f",
+         (bmp.readTemperature() * 9.0f / 5.0f) + 32.0f);
     snprintf(press, sizeof press, "%.2f", bmp.readPressure() / 100.0f);
   }
   char buf[192];
@@ -367,7 +368,8 @@ bool publishTelemetry() {
 // ============================================================================================
 
 void printHelp() {
-  SerialLog.println("Commands: HELP | STATUS | PUB | PUBKEY | CA GOOD | CA WRONG | PROVISION | FORGET");
+  SerialLog.println("Commands: HELP | STATUS | PUB | PUBKEY | LOG | STOPLOG | CA GOOD | CA WRONG | PROVISION | FORGET"
+);
 }
 
 void printStatus() {
@@ -388,6 +390,107 @@ void goOfflineCleanly() {
   }
 }
 
+void checkLittleFSStorage() {
+  Serial.println("\n========== LITTLEFS STORAGE ==========");
+
+  Serial.print("Total storage: ");
+  Serial.print(LittleFS.totalBytes());
+  Serial.println(" bytes");
+
+  Serial.print("Used storage: ");
+  Serial.print(LittleFS.usedBytes());
+  Serial.println(" bytes");
+
+  uint32_t total = LittleFS.totalBytes();
+  uint32_t used = LittleFS.usedBytes();
+
+  Serial.print("Free storage: ");
+  Serial.print(total - used);
+  Serial.println(" bytes");
+
+  Serial.println("=====================================");
+}
+
+
+void listSerialLogs() {
+  Serial.println("\n========== SAVED LOG FILES ==========");
+
+  File dir = LittleFS.open("/logs");
+
+  if (!dir || !dir.isDirectory()) {
+    Serial.println("Logs directory not found.");
+    return;
+  }
+
+  File file = dir.openNextFile();
+
+  while (file) {
+    Serial.print("File: ");
+    Serial.print(file.name());
+    Serial.print(" | Size: ");
+    Serial.print(file.size());
+    Serial.println(" bytes");
+
+    file.close();
+    file = dir.openNextFile();
+  }
+
+  dir.close();
+  Serial.println("=====================================");
+}
+
+
+void viewSavedLog(const char* path) {
+  File file = LittleFS.open(path, FILE_READ);
+
+  if (!file) {
+    Serial.println("Could not open log file.");
+    return;
+  }
+
+  Serial.println("\n========== LOG CONTENTS ==========");
+
+  while (file.available()) {
+    Serial.write(file.read());
+  }
+
+  file.close();
+
+  Serial.println("\n========== END LOG ===============");
+}
+
+
+
+void viewSerialLog() {
+  const char* logPath = SerialLog.path();
+
+  if (logPath == nullptr || strlen(logPath) == 0) {
+    Serial.println("ERROR: No log file found.");
+    return;
+  }
+
+  File logFile = LittleFS.open(logPath, FILE_READ);
+
+  if (!logFile) {
+    Serial.println("ERROR: Could not open log file.");
+    return;
+  }
+
+  Serial.println("\n========== SERIAL LOG ==========");
+  Serial.print("File: ");
+  Serial.println(logPath);
+  Serial.println("--------------------------------");
+
+  while (logFile.available()) {
+    Serial.write(logFile.read());
+  }
+
+  Serial.println("\n========== END LOG =============");
+  logFile.close();
+}
+
+
+
 void handleCommand(String line) {
   line.trim();
   line.toUpperCase();
@@ -406,6 +509,19 @@ void handleCommand(String line) {
     SerialLog.println(hex);
     return;
   }
+  if (line == "LOG") {
+    viewSerialLog();
+    return;
+    }
+
+    if (line == "STOPLOG") {
+    SerialLog.stop();
+    return;
+    }
+    if (line == "STORAGE") {
+    checkLittleFSStorage();
+    return;
+}
   if (line == "CA WRONG" || line == "CA GOOD") {
     useWrongCa = (line == "CA WRONG");
     goOfflineCleanly();
@@ -432,6 +548,72 @@ void pollConsole() {
 }
 
 // ============================================================================================
+// void setup() {
+//   Serial.begin(115200);
+//   delay(1000);
+
+//   Serial.println("Mounting LittleFS...");
+
+//   if (!LittleFS.begin(false)) {
+//     Serial.println("ERROR: LittleFS mount failed.");
+//     Serial.println("Do NOT format the filesystem.");
+//     return;
+//   }
+
+//   Serial.println("LittleFS mounted successfully.");
+
+//   File root = LittleFS.open("/logs");
+//   if (!root || !root.isDirectory()) {
+//     Serial.println("No /logs directory found.");
+//     return;
+//   }
+
+//   File file = root.openNextFile();
+
+//   while (file) {
+//     Serial.print("Found log: ");
+//     Serial.print(file.name());
+//     Serial.print(" | Size: ");
+//     Serial.println(file.size());
+//     file = root.openNextFile();
+//   }
+
+//   root.close();
+//   Serial.println("Type VIEW followed by a log filename.");
+// }
+
+// void loop() {
+//   if (Serial.available()) {
+//     String command = Serial.readStringUntil('\n');
+//     command.trim();
+
+//     if (command.startsWith("VIEW ")) {
+//       String path = command.substring(5);
+//       path.trim();
+
+//       if (!path.startsWith("/logs/")) {
+//         Serial.println("Use a path beginning with /logs/");
+//         return;
+//       }
+
+//       File logFile = LittleFS.open(path, FILE_READ);
+
+//       if (!logFile) {
+//         Serial.println("Could not open that log.");
+//         return;
+//       }
+
+//       Serial.println("========== LOG START ==========");
+
+//       while (logFile.available()) {
+//         Serial.write(logFile.read());
+//       }
+
+//       Serial.println("\n=========== LOG END ===========");
+//       logFile.close();
+//     }
+//   }
+// }
 
 void setup() {
   iotStartSerial("Virtual Pet");
@@ -498,3 +680,5 @@ void loop() {
   }
   petUpdate(petTemperatureF, petTemperatureAvailable, readPotPercent());
 }
+
+

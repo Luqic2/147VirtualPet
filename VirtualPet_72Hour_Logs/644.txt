@@ -1,0 +1,26 @@
+Serial output logging started.
+First OLED: OK
+Second OLED: OK
+BMP280 OK at 0x76
+ATECC608A serial: 01230f439ca24f3bee00
+  config locked: yes
+  data/OTP locked: yes
+  slot 0 locked: yes
+ATECC608A public key: 23bcf8f62a1d5a9b27a3ef2f1cff741ca9a05a19365e22954d7c41f19ac50eee15f6bad27f3864f991f7a4b612b45645964fd2366995b03971c103f8a55bb29d
+Type PROVISION (new credentials) or FORGET (erase) within 3 s...
+Credentials loaded from NVS:
+  Wi-Fi SSID    : ATT8ffI6Vh
+  Wi-Fi password: ********  (12 characters)
+  MQTT host     : rf1f91fa.ala.us-east-1.emqxsl.com
+  MQTT username : ACL
+  MQTT password : ********  (8 characters)
+TLS: verifying the broker with DigiCert Global Root CA (Let's Encrypt)
+Commands: HELP | STATUS | PUB | PUBKEY | LOG | STOPLOG | CA GOOD | CA WRONG | PROVISION | FORGET
+Wi-Fi: connecting to ATT8ffI6Vh
+Wi-Fi: connected, IP 192.168.1.195
+MQTT: connecting to rf1f91fa.ala.us-east-1.emqxsl.com:8883 as iot-T02-4D0D5020
+MQTT: connected over TLS, broker certificate verified
+PUB iot/T02/telemetry  {"seq":1,"temp_f":67.30,"press_hpa":1028.58,"pot_pct":100,"rssi":-78,"uptime_s":10}
+SIG 0982e4e984ee88e4f832094936337a82a8b8e45a4cc7b6f1035e862084fdff88a25feb8780e21638af747170d6bf37ff4ddb516b5b623efb575256583e093229
+PUB iot/T02/telemetry  {"seq":2,"temp_f":67.30,"press_hpa":1028.59,"pot_pct":100,"rssi":-78,"uptime_s":20}
+SIG c34cafeb7da2c4ad7332978b8ea3fe3ac6bf96374fffbd2ceb84c182f4df2c655f3bfa718a82710f55b7dacc5fa1cae5823011793439685c45343a9b7bd9938a

@@ -5,18 +5,31 @@
 #include "iot_pins.h"
 #include "serial_logger.h"
 
+
 inline void iotStartSerial(const char* activityName) {
   Serial.begin(115200);
   delay(600);
+
+  Serial.println();
+  Serial.println("Initializing serial logger...");
+
   const bool logReady = SerialLog.begin();
-  SerialLog.println();
-  SerialLog.println("========================================");
-  SerialLog.print("IoT@UCI Activity: ");
-  SerialLog.println(activityName);
-  SerialLog.println("========================================");
+
+  Serial.print("Logger initialized: ");
+  Serial.println(logReady ? "YES" : "NO");
+
+  Serial.print("Logger path: ");
+  Serial.println(SerialLog.path());
+
+  Serial.println("========================================");
+  Serial.print("IoT@UCI Activity: ");
+  Serial.println(activityName);
+  Serial.println("========================================");
+
   if (logReady) {
-    SerialLog.print("Serial output log: ");
-    SerialLog.println(SerialLog.path());
+    SerialLog.println("Serial output logging started.");
+  } else {
+    Serial.println("WARNING: Serial output will not be saved to LittleFS.");
   }
 }
 
