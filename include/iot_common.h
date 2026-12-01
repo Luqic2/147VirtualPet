@@ -5,32 +5,48 @@
 #include "iot_pins.h"
 #include "serial_logger.h"
 
+//UNCOMMENT CODE FOR LITTLEFS STORAGE FUNCTIONS
+
+
+// inline void iotStartSerial(const char* activityName) {
+//   Serial.begin(115200);
+//   delay(600);
+
+//   Serial.println();
+//   Serial.println("Initializing serial logger...");
+
+//   const bool logReady = SerialLog.begin();
+
+//   Serial.print("Logger initialized: ");
+//   Serial.println(logReady ? "YES" : "NO");
+
+//   Serial.print("Logger path: ");
+//   Serial.println(SerialLog.path());
+
+//   Serial.println("========================================");
+//   Serial.print("IoT@UCI Activity: ");
+//   Serial.println(activityName);
+//   Serial.println("========================================");
+
+//   if (logReady) {
+//     SerialLog.println("Serial output logging started.");
+//   } else {
+//     Serial.println("WARNING: Serial output will not be saved to LittleFS.");
+//   }
+// }
 
 inline void iotStartSerial(const char* activityName) {
   Serial.begin(115200);
   delay(600);
 
   Serial.println();
-  Serial.println("Initializing serial logger...");
-
-  const bool logReady = SerialLog.begin();
-
-  Serial.print("Logger initialized: ");
-  Serial.println(logReady ? "YES" : "NO");
-
-  Serial.print("Logger path: ");
-  Serial.println(SerialLog.path());
-
   Serial.println("========================================");
   Serial.print("IoT@UCI Activity: ");
   Serial.println(activityName);
   Serial.println("========================================");
 
-  if (logReady) {
-    SerialLog.println("Serial output logging started.");
-  } else {
-    Serial.println("WARNING: Serial output will not be saved to LittleFS.");
-  }
+  Serial.println("Serial output enabled.");
+  Serial.println("LittleFS logging is temporarily disabled.");
 }
 
 inline void iotInitI2C() {

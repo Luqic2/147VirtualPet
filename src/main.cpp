@@ -390,104 +390,107 @@ void goOfflineCleanly() {
   }
 }
 
-void checkLittleFSStorage() {
-  Serial.println("\n========== LITTLEFS STORAGE ==========");
-
-  Serial.print("Total storage: ");
-  Serial.print(LittleFS.totalBytes());
-  Serial.println(" bytes");
-
-  Serial.print("Used storage: ");
-  Serial.print(LittleFS.usedBytes());
-  Serial.println(" bytes");
-
-  uint32_t total = LittleFS.totalBytes();
-  uint32_t used = LittleFS.usedBytes();
-
-  Serial.print("Free storage: ");
-  Serial.print(total - used);
-  Serial.println(" bytes");
-
-  Serial.println("=====================================");
-}
+//UNCOMMENT CODE FOR LITTLEFS STORAGE FUNCTIONS
 
 
-void listSerialLogs() {
-  Serial.println("\n========== SAVED LOG FILES ==========");
+// void checkLittleFSStorage() {
+//   Serial.println("\n========== LITTLEFS STORAGE ==========");
 
-  File dir = LittleFS.open("/logs");
+//   Serial.print("Total storage: ");
+//   Serial.print(LittleFS.totalBytes());
+//   Serial.println(" bytes");
 
-  if (!dir || !dir.isDirectory()) {
-    Serial.println("Logs directory not found.");
-    return;
-  }
+//   Serial.print("Used storage: ");
+//   Serial.print(LittleFS.usedBytes());
+//   Serial.println(" bytes");
 
-  File file = dir.openNextFile();
+//   uint32_t total = LittleFS.totalBytes();
+//   uint32_t used = LittleFS.usedBytes();
 
-  while (file) {
-    Serial.print("File: ");
-    Serial.print(file.name());
-    Serial.print(" | Size: ");
-    Serial.print(file.size());
-    Serial.println(" bytes");
+//   Serial.print("Free storage: ");
+//   Serial.print(total - used);
+//   Serial.println(" bytes");
 
-    file.close();
-    file = dir.openNextFile();
-  }
-
-  dir.close();
-  Serial.println("=====================================");
-}
+//   Serial.println("=====================================");
+// }
 
 
-void viewSavedLog(const char* path) {
-  File file = LittleFS.open(path, FILE_READ);
+// void listSerialLogs() {
+//   Serial.println("\n========== SAVED LOG FILES ==========");
 
-  if (!file) {
-    Serial.println("Could not open log file.");
-    return;
-  }
+//   File dir = LittleFS.open("/logs");
 
-  Serial.println("\n========== LOG CONTENTS ==========");
+//   if (!dir || !dir.isDirectory()) {
+//     Serial.println("Logs directory not found.");
+//     return;
+//   }
 
-  while (file.available()) {
-    Serial.write(file.read());
-  }
+//   File file = dir.openNextFile();
 
-  file.close();
+//   while (file) {
+//     Serial.print("File: ");
+//     Serial.print(file.name());
+//     Serial.print(" | Size: ");
+//     Serial.print(file.size());
+//     Serial.println(" bytes");
 
-  Serial.println("\n========== END LOG ===============");
-}
+//     file.close();
+//     file = dir.openNextFile();
+//   }
+
+//   dir.close();
+//   Serial.println("=====================================");
+// }
+
+
+// void viewSavedLog(const char* path) {
+//   File file = LittleFS.open(path, FILE_READ);
+
+//   if (!file) {
+//     Serial.println("Could not open log file.");
+//     return;
+//   }
+
+//   Serial.println("\n========== LOG CONTENTS ==========");
+
+//   while (file.available()) {
+//     Serial.write(file.read());
+//   }
+
+//   file.close();
+
+//   Serial.println("\n========== END LOG ===============");
+// }
 
 
 
-void viewSerialLog() {
-  const char* logPath = SerialLog.path();
+// void viewSerialLog() {
+//   const char* logPath = SerialLog.path();
 
-  if (logPath == nullptr || strlen(logPath) == 0) {
-    Serial.println("ERROR: No log file found.");
-    return;
-  }
+//   if (logPath == nullptr || strlen(logPath) == 0) {
+//     Serial.println("ERROR: No log file found.");
+//     return;
+//   }
 
-  File logFile = LittleFS.open(logPath, FILE_READ);
+//   File logFile = LittleFS.open(logPath, FILE_READ);
 
-  if (!logFile) {
-    Serial.println("ERROR: Could not open log file.");
-    return;
-  }
+//   if (!logFile) {
+//     Serial.println("ERROR: Could not open log file.");
+//     return;
+//   }
 
-  Serial.println("\n========== SERIAL LOG ==========");
-  Serial.print("File: ");
-  Serial.println(logPath);
-  Serial.println("--------------------------------");
+//   Serial.println("\n========== SERIAL LOG ==========");
+//   Serial.print("File: ");
+//   Serial.println(logPath);
+//   Serial.println("--------------------------------");
 
-  while (logFile.available()) {
-    Serial.write(logFile.read());
-  }
+//   while (logFile.available()) {
+//     Serial.write(logFile.read());
+//   }
 
-  Serial.println("\n========== END LOG =============");
-  logFile.close();
-}
+//   Serial.println("\n========== END LOG =============");
+//   logFile.close();
+// }
 
 
 
@@ -509,19 +512,21 @@ void handleCommand(String line) {
     SerialLog.println(hex);
     return;
   }
-  if (line == "LOG") {
-    viewSerialLog();
-    return;
-    }
 
-    if (line == "STOPLOG") {
-    SerialLog.stop();
-    return;
-    }
-    if (line == "STORAGE") {
-    checkLittleFSStorage();
-    return;
-}
+//UNCOMMENT CODE FOR LITTLEFS STORAGE FUNCTIONS
+//   if (line == "LOG") {
+//     viewSerialLog();
+//     return;
+//     }
+
+//     if (line == "STOPLOG") {
+//     SerialLog.stop();
+//     return;
+//     }
+//     if (line == "STORAGE") {
+//     checkLittleFSStorage();
+//     return;
+// }
   if (line == "CA WRONG" || line == "CA GOOD") {
     useWrongCa = (line == "CA WRONG");
     goOfflineCleanly();
