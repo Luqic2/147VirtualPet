@@ -1,0 +1,55 @@
+Serial output logging started.
+First OLED: OK
+Second OLED: OK
+BMP280 OK at 0x76
+ATECC608A serial: 01230f439ca24f3bee00
+  config locked: yes
+  data/OTP locked: yes
+  slot 0 locked: yes
+ATECC608A public key: 23bcf8f62a1d5a9b27a3ef2f1cff741ca9a05a19365e22954d7c41f19ac50eee15f6bad27f3864f991f7a4b612b45645964fd2366995b03971c103f8a55bb29d
+Type PROVISION (new credentials) or FORGET (erase) within 3 s...
+Credentials loaded from NVS:
+  Wi-Fi SSID    : ATT8ffI6Vh
+  Wi-Fi password: ********  (12 characters)
+  MQTT host     : rf1f91fa.ala.us-east-1.emqxsl.com
+  MQTT username : ACL
+  MQTT password : ********  (8 characters)
+TLS: verifying the broker with DigiCert Global Root CA (Let's Encrypt)
+Commands: HELP | STATUS | PUB | PUBKEY | LOG | STOPLOG | CA GOOD | CA WRONG | PROVISION | FORGET
+Wi-Fi: connecting to ATT8ffI6Vh
+Wi-Fi: connecting to ATT8ffI6Vh
+Wi-Fi: connected, IP 192.168.1.195
+MQTT: connecting to rf1f91fa.ala.us-east-1.emqxsl.com:8883 as iot-T02-4D0D5020
+MQTT: connected over TLS, broker certificate verified
+PUB iot/T02/telemetry  {"seq":1,"temp_f":67.30,"press_hpa":1028.52,"pot_pct":100,"rssi":-78,"uptime_s":40}
+SIG 9bde6ac0914800ea9bbb25fa6860ec7712cd56927d418ddac0d7ddd8406b652ae573f200e8d53e18d7d4a7fca67b15cdc7859e989aed7e8a7527809baf423f78
+PUB iot/T02/telemetry  {"seq":2,"temp_f":67.33,"press_hpa":1028.55,"pot_pct":100,"rssi":-76,"uptime_s":50}
+SIG 88ddae76e38a62e327474df988275aefe94f313a47663ebccdb19808b90eff5a39a5da1e3f241d5c6fda6d3de8dbfa5b09d5414e77cf9f452ff1754dde4a6e6b
+PUB iot/T02/telemetry  {"seq":3,"temp_f":67.32,"press_hpa":1028.53,"pot_pct":100,"rssi":-78,"uptime_s":60}
+SIG 84222d7d7fdbdd5c9c5e432d8f3b876437671fa6fad2fe5781a5b26f1b22b4f4ab281186aae5f78bcd9dff49c1b4516b0df5a502da2d684dbe00e3dafe1abdd0
+PUB iot/T02/telemetry  {"seq":4,"temp_f":67.32,"press_hpa":1028.51,"pot_pct":100,"rssi":-77,"uptime_s":70}
+SIG 3500dbee2a9713db2d3b7f5765f0a30843e0f7fbeb5798c516a6e96a15ddaaf719397ecfcf079ce27f92c473e65ecd9b921e30255c11acfcd73f83a863583f61
+PUB iot/T02/telemetry  {"seq":5,"temp_f":67.32,"press_hpa":1028.52,"pot_pct":100,"rssi":-76,"uptime_s":80}
+SIG 0f8ba02f784f05beb98c692c20131a71ddf965e3761d427728240bfc0715f59d54255ef35408da6c33964a86286bd79689989fe189316d6c7a3fd459f2a9c83e
+PUB iot/T02/telemetry  {"seq":6,"temp_f":67.33,"press_hpa":1028.52,"pot_pct":100,"rssi":-72,"uptime_s":90}
+SIG 0070bb557fbfc3bc9dc0e85122b45026e4d7fb271e460b3da9d7b2dc33b41681cd3b683fcf00bccd50434507792de48c537ffbf108fbb7755c551a1c92a9ee8b
+PUB iot/T02/telemetry  {"seq":7,"temp_f":67.32,"press_hpa":1028.53,"pot_pct":100,"rssi":-78,"uptime_s":100}
+SIG 1e332eb24a186d39c0cba62635edc4caa5a5dd8969e6727e982af5793640b5e61ebfd7a4ae6333e87e20a37111112a7f232d7c03fe0ba534f08dead30e9c8cfc
+PUB iot/T02/telemetry  {"seq":8,"temp_f":67.32,"press_hpa":1028.52,"pot_pct":100,"rssi":-78,"uptime_s":110}
+SIG ef41a9975ae953780d4911954bc8f871d309ed211c4536a1b1e3859e1596f41dda1b9ead71fb940eb8b0b87af3b249ff9d56c1ff737db1870743b0a024cd434f
+PUB iot/T02/telemetry  {"seq":9,"temp_f":67.33,"press_hpa":1028.52,"pot_pct":100,"rssi":-79,"uptime_s":120}
+SIG df1297861169155331615e6239c81bbf635e856960aac0048fa65b063891c90a3d7c2ebfd98fecf30e855245e2a95cd3caa26a43d0c541e6c4aa7926f3a13c5b
+PUB iot/T02/telemetry  {"seq":10,"temp_f":67.30,"press_hpa":1028.51,"pot_pct":100,"rssi":-78,"uptime_s":130}
+SIG d06f344c18f5709f8b81896acb8bba62dc3ba1161b0566a06de00491c11ac31e1f0b2de8002ee1bb3b6987ec95c0b5cac46bef943505e64c6d261305e12b03d2
+PUB iot/T02/telemetry  {"seq":11,"temp_f":67.30,"press_hpa":1028.52,"pot_pct":100,"rssi":-79,"uptime_s":140}
+SIG d163ff191709719eb84a3efd1e367eb72e82d5d8d6230ea11a8a5065b9e3043be31b031133bce2c1715f7292d3596fb9f84e1a45635f7ec0389ba8b2c829c1fd
+PUB iot/T02/telemetry  {"seq":12,"temp_f":67.32,"press_hpa":1028.53,"pot_pct":100,"rssi":-78,"uptime_s":150}
+SIG 7f16a0cc61ffbe29f80494142fe3c31712a3cffd22a520b639244d1c0563972a738958c808eced0168b78e4f23abb25b1613e5c14d73cd355b86f1e1a2236a31
+PUB iot/T02/telemetry  {"seq":13,"temp_f":67.30,"press_hpa":1028.52,"pot_pct":100,"rssi":-77,"uptime_s":160}
+SIG c70a5c66d8d3898f443933d405d05b495545d514c133cc147951e7c47fc54a5040979268294939d45c0bf0b04a0462a2a01ea2cf96e93438bddbc13b61fd43af
+PUB iot/T02/telemetry  {"seq":14,"temp_f":67.30,"press_hpa":1028.57,"pot_pct":100,"rssi":-78,"uptime_s":170}
+SIG abc55ab9602db8e4aa913edb5fd9e876d3d1b64e2a2fcea5b5c379cf719cb879512bad1636eef2485c7dd04727dde91904c86609f4f1aab8788b51be65d2b0ca
+PUB iot/T02/telemetry  {"seq":15,"temp_f":67.30,"press_hpa":1028.52,"pot_pct":100,"rssi":-79,"uptime_s":180}
+SIG 619ae1b82a8f15391a1d0e3f5692e68a640fc49b3b2eecb4da8d26ae3c550bbbb07457ce3c2aca2201730283807dc17d885b493b6223cd7de771ebb46a8a945a
+PUB iot/T02/telemetry  {"seq":16,"temp_f":67.30,"press_hpa":1028.54,"pot_pct":100,"rssi":-78,"uptime_s":190}
+SIG 2ffbf987d624d1e731e3deb388e25262dad4f78826c554c118087731314e962e2d5004d9cce0c739e42af3cf1ec1136e2e582da453b25b42aa3d78962e726b9e

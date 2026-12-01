@@ -1,0 +1,12 @@
+Serial output logging started.
+First OLED: OK
+Second OLED: OK
+BMP280 OK at 0x76
+ATECC608A serial: 01230f439ca24f3bee00
+  config locked: yes
+  data/OTP locked: yes
+  slot 0 locked: yes
+ATECC608A public key: 23bcf8f62a1d5a9b27a3ef2f1cff741ca9a05a19365e22954d7c41f19ac50eee15f6bad27f3864f991f7a4b612b45645964fd2366995b03971c103f8a55bb29d
+Type PROVISION (new credentials) or FORGET (erase) within 3 s...
+Credentials loaded from NVS:
+  Wi-Fi SSID    : ATT8ffI6Vh
