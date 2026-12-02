@@ -13,6 +13,7 @@ ESP32 DevKit V1 (ESP32-WROOM-32)
 - Two 128x64 SPI OLED displays
 - Potentiometer
 - Red, Yellow, Green LEDs
+- Three 220 Ω resistor
 - Two buttons
 - USB-C to USB cable
 - Wiring (as needed)
@@ -60,6 +61,9 @@ rail; do not connect 3.3 V devices to 5 V.
    the internal pull-up.
 4. **Potentiometer:** Connect the outer pins to 3V3 and GND (either order).
    Connect the middle pin (wiper) to D34.
+  
+   <img width="50%" height="50%" alt="ESP32 Breadboard-LEFT" src="pictures/ESP32 Breadboard-LEFT.png" />
+
 #### Right breadboard: I²C sensor boards
 
 1. Arrange the modules on the right breadboard in summer-kit order:
@@ -79,6 +83,7 @@ rail; do not connect 3.3 V devices to 5 V.
 5. Connect any optional/extra sensor signal pins according to the pin map
    above. For example, the MPU-6050 interrupt output can connect to D35
    (GPIO 35).
+ <img width="50%" height="50%" alt="ESP32 Breadboard-RIGHT" src="pictures/ESP32 Breadboard-RIGHT.png" />
 
 Run the kit's I²C check after wiring. It should find `0x60`, `0x68`, and
 `0x76` (3 devices), or `0x68` and `0x76` (2 devices) if the ATECC608A is not
