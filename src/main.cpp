@@ -639,25 +639,8 @@ void setup() {
   // snprintf(idbuf, sizeof idbuf, "iot-%s-%08lX", TEAM_ID, (unsigned long)(chip & 0xFFFFFFFF));
   // clientId = idbuf;
 
-<<<<<<< HEAD:src/security.cpp
-  // Serial.println("Type PROVISION (new credentials) or FORGET (erase) within 3 s...");
-  // // iotDisplayLines("Pet", "PROVISION/FORGET?", "(3 s, Serial)");
-  // String cmd = iotReadLine(3000);
-  // cmd.toUpperCase();
-  // if (cmd == "FORGET") forgetCredentials();
-
-  // bool haveCreds = loadCredentials();
-  // if (cmd == "PROVISION" || !haveCreds) {
-  //   if (!haveCreds) Serial.println("No credentials in NVS yet.");
-  //   iotDisplayLines("Virtual", "Provisioning:", "use Serial Monitor");
-  //   runProvisioning();
-  // } else {
-  //   Serial.println("Credentials loaded from NVS:");
-  //   printCredentials();
-  // }
-=======
   SerialLog.println("Type PROVISION (new credentials) or FORGET (erase) within 3 s...");
-  iotDisplayLines("Lab 6 harden", "PROVISION/FORGET?", "(3 s, Serial)");
+  iotDisplayLines("Virtual Pet", "PROVISION/FORGET?", "(3 s, Serial)");
   String cmd = iotReadLine(3000);
   cmd.toUpperCase();
   if (cmd == "FORGET") forgetCredentials();
@@ -665,31 +648,30 @@ void setup() {
   bool haveCreds = loadCredentials();
   if (cmd == "PROVISION" || !haveCreds) {
     if (!haveCreds) SerialLog.println("No credentials in NVS yet.");
-    iotDisplayLines("Lab 6 harden", "Provisioning:", "use Serial Monitor");
+    iotDisplayLines("Virtual Pet", "Provisioning:", "use Serial Monitor");
     runProvisioning();
   } else {
     SerialLog.println("Credentials loaded from NVS:");
     printCredentials();
   }
->>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628:src/main.cpp
 
-  // WiFi.mode(WIFI_STA);
-  // configureMqtt();
-  // printHelp();
+  WiFi.mode(WIFI_STA);
+  configureMqtt();
+  printHelp();
 }
 
 void loop() {
-  // pollConsole();
-  // maintainWiFi();
-  // maintainMqtt();
-  // mqtt.loop();
+  pollConsole();
+  maintainWiFi();
+  maintainMqtt();
+  mqtt.loop();
 
-  // static uint32_t lastPub = 0;
-  // if (iotEvery(PERIOD_MS, lastPub)) {
-  //   if (mqtt.connected()) {
-  //     if (publishTelemetry()) pubOk++; else pubFail++;
-  //   }
-  // }
+  static uint32_t lastPub = 0;
+  if (iotEvery(PERIOD_MS, lastPub)) {
+    if (mqtt.connected()) {
+      if (publishTelemetry()) pubOk++; else pubFail++;
+    }
+  }
 
   static uint32_t lastPetSample = millis() - 5000;
   static float petTemperatureF = 0.0f;
