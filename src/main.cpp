@@ -630,16 +630,17 @@ void setup() {
   bmpOk = bmp.begin(IoTPins::BMP280_ADDR);
   SerialLog.println(bmpOk ? "BMP280 OK at 0x76" : "BMP280 not found (temp/pressure will be null)");
   petBegin();
+  Serial.println("starting pet");
 
-  initSecureElement();
+  // initSecureElement();
 
-  uint64_t chip = ESP.getEfuseMac();
-  char idbuf[32];
-  snprintf(idbuf, sizeof idbuf, "iot-%s-%08lX", TEAM_ID, (unsigned long)(chip & 0xFFFFFFFF));
-  clientId = idbuf;
+  // uint64_t chip = ESP.getEfuseMac();
+  // char idbuf[32];
+  // snprintf(idbuf, sizeof idbuf, "iot-%s-%08lX", TEAM_ID, (unsigned long)(chip & 0xFFFFFFFF));
+  // clientId = idbuf;
 
   SerialLog.println("Type PROVISION (new credentials) or FORGET (erase) within 3 s...");
-  iotDisplayLines("Lab 6 harden", "PROVISION/FORGET?", "(3 s, Serial)");
+  iotDisplayLines("Virtual Pet", "PROVISION/FORGET?", "(3 s, Serial)");
   String cmd = iotReadLine(3000);
   cmd.toUpperCase();
   if (cmd == "FORGET") forgetCredentials();
@@ -647,7 +648,7 @@ void setup() {
   bool haveCreds = loadCredentials();
   if (cmd == "PROVISION" || !haveCreds) {
     if (!haveCreds) SerialLog.println("No credentials in NVS yet.");
-    iotDisplayLines("Lab 6 harden", "Provisioning:", "use Serial Monitor");
+    iotDisplayLines("Virtual Pet", "Provisioning:", "use Serial Monitor");
     runProvisioning();
   } else {
     SerialLog.println("Credentials loaded from NVS:");

@@ -60,12 +60,22 @@ delay(10);
   SerialLog.printf("Second OLED: %s\n", secondStarted ? "OK" : "FAILED");
 
   if (firstStarted) {
+<<<<<<< HEAD
+    auto& display = iotDisplay();
+    display.clearDisplay();
+    display.setTextSize(1);
+    display.setTextColor(SSD1306_WHITE);
+    display.setCursor(0, 0);
+    // display.println("IoT Kit");
+    display.display();
+=======
     iotDisplay().clearDisplay();
     iotDisplay().setTextSize(2);
     iotDisplay().setTextColor(SSD1306_WHITE);
     iotDisplay().setCursor(0, 0);
     iotDisplay().println("IoT Kit");
     iotDisplay().display();
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
   }
 
   if (secondStarted) {
