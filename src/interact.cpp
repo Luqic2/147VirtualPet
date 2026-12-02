@@ -11,7 +11,12 @@ constexpr uint32_t BUTTON_DEBOUNCE_MS = 35;
 constexpr uint32_t PET_MOOD_MS = 3500;
 constexpr uint32_t ACTION_MESSAGE_MS = 1200;
 constexpr float COLD_TEMPERATURE_F = 64.4f;
+<<<<<<< HEAD
 constexpr float HOT_TEMPERATURE_F = 86.0f;
+=======
+// constexpr float SAD_TEMPERATURE_F = 70.3f;
+constexpr float HOT_TEMPERATURE_F = 80.0f;
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
 
 struct Button {
   uint8_t pin;
@@ -37,6 +42,10 @@ uint32_t actionMessageUntil = 0;
 enum class Mood {
   Idle,
   Happy,
+<<<<<<< HEAD
+=======
+//   Sad,
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
   Exhausted,
   Cold,
   Sleeping
@@ -70,6 +79,10 @@ Mood currentMood(uint32_t now) {
   }
   if (isSleeping) return Mood::Sleeping;
   if (!currentTemperatureAvailable) return Mood::Idle;
+<<<<<<< HEAD
+=======
+//   if (currentTemperatureF >= SAD_TEMPERATURE_F) return Mood::Sad;
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
   if (hasBeenPetted && now - lastPetAt < PET_MOOD_MS) return Mood::Happy;
   return Mood::Idle;
 }
@@ -77,6 +90,10 @@ Mood currentMood(uint32_t now) {
 const char* moodLabel(Mood mood) {
   switch (mood) {
     case Mood::Happy: return "HAPPY";
+<<<<<<< HEAD
+=======
+    // case Mood::Sad: return "SAD";
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
     case Mood::Exhausted: return "EXHAUSTED";
     case Mood::Cold: return "COLD";
     case Mood::Sleeping: return "SLEEPING";
@@ -152,7 +169,12 @@ void drawFace(Adafruit_SSD1306& display, Mood mood) {
 
   display.fillCircle(59, 28, 1, SSD1306_WHITE);
   display.fillCircle(69, 28, 1, SSD1306_WHITE);
+<<<<<<< HEAD
   if (mood == Mood::Cold || mood == Mood::Exhausted) {
+=======
+  if (mood == Mood::Cold ||
+      mood == Mood::Exhausted) {
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
     display.drawLine(59, 37, 62, 34, SSD1306_WHITE);
     display.drawLine(62, 34, 66, 34, SSD1306_WHITE);
     display.drawLine(66, 34, 69, 37, SSD1306_WHITE);

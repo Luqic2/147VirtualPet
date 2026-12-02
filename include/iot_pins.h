@@ -37,7 +37,11 @@ namespace IoTPins {
   constexpr uint8_t OLED_CS    = 5;
   constexpr uint8_t OLED_DC    = 16;
   constexpr uint8_t OLED_RST   = 17;
+<<<<<<< HEAD
   constexpr uint8_t OLED_2_CS  = 12;   
+=======
+  constexpr uint8_t OLED_2_CS  = 12;   // Reuses the buzzer pin
+>>>>>>> c00dbe82cc1de6c664e6cbbea3da093912c6c628
 
   // LoRa SX1276/RFM95-style module pins. Shares SCK/MISO/MOSI with OLED.
   constexpr uint8_t LORA_CS    = 14;

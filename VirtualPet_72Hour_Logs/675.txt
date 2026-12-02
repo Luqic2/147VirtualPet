@@ -1,0 +1,32 @@
+Serial output logging started.
+First OLED: OK
+Second OLED: OK
+BMP280 OK at 0x76
+ATECC608A serial: 01230f439ca24f3bee00
+  config locked: yes
+  data/OTP locked: yes
+  slot 0 locked: yes
+ATECC608A public key: 23bcf8f62a1d5a9b27a3ef2f1cff741ca9a05a19365e22954d7c41f19ac50eee15f6bad27f3864f991f7a4b612b45645964fd2366995b03971c103f8a55bb29d
+Type PROVISION (new credentials) or FORGET (erase) within 3 s...
+Credentials loaded from NVS:
+  Wi-Fi SSID    : ATT8ffI6Vh
+  Wi-Fi password: ********  (12 characters)
+  MQTT host     : rf1f91fa.ala.us-east-1.emqxsl.com
+  MQTT username : ACL
+  MQTT password : ********  (8 characters)
+TLS: verifying the broker with DigiCert Global Root CA (Let's Encrypt)
+Commands: HELP | STATUS | PUB | PUBKEY | LOG | STOPLOG | CA GOOD | CA WRONG | PROVISION | FORGET
+Wi-Fi: connecting to ATT8ffI6Vh
+Wi-Fi: connected, IP 192.168.1.195
+MQTT: connecting to rf1f91fa.ala.us-east-1.emqxsl.com:8883 as iot-T02-4D0D5020
+MQTT: connected over TLS, broker certificate verified
+PUB iot/T02/telemetry  {"seq":1,"temp_f":67.33,"press_hpa":1028.51,"pot_pct":100,"rssi":-78,"uptime_s":21}
+SIG 2d597d07de9beed736bd694d4e30a3378caafed18684899966f5a6111b30b929e0dc99807da0541d8df6b1b8a9b545224fd33c77436cc03429cc0602625f2bb3
+PUB iot/T02/telemetry  {"seq":2,"temp_f":67.33,"press_hpa":1028.53,"pot_pct":100,"rssi":-79,"uptime_s":31}
+SIG c83a303ab64101b7bf6622f89784f8cb0d19af2a683b38734904e4df584d0e8f5de2782f8c65074f054d6e404cc994410c03701e71dc740118e8757a8258d44c
+PUB iot/T02/telemetry  {"seq":3,"temp_f":67.35,"press_hpa":1028.51,"pot_pct":100,"rssi":-78,"uptime_s":41}
+SIG af9c78d6239fd7339cd203d4b8033f26d93eab0ad0359fa03eb5732196432ac00be9bcfb290460cab1ca796fbef42a9d35563507383c1dfcfd89b6eecded56e1
+PUB iot/T02/telemetry  {"seq":4,"temp_f":67.35,"press_hpa":1028.51,"pot_pct":100,"rssi":-78,"uptime_s":51}
+SIG f74061f88bf7810d55974a3a3c42ae40e7c8ef4e662c2f4932093ac2d9e635ce5cda841eeecf449ff840040d035b3ec6e017acbee87b974382e818bbbe251428
+PUB iot/T02/telemetry  {"seq":5,"temp_f":67.35,"press_hpa":1028.51,"pot_pct":100,"rssi":-81,"uptime_s":61}
+SIG f6565d79fa0458c6e531d4400b66bd922bacc0c48fd5c69ee39ab9d90cacc27d6109c0cc9266f5d83ce7d6cc69d92aa6a254e113d7519a8a3648b365d1c69aa9
