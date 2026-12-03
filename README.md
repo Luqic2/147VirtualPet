@@ -12,10 +12,8 @@ ESP32 DevKit V1 (ESP32-WROOM-32)
 - BMP280 temperature and pressure sensor
 - Two 128x64 SPI OLED displays
 - Potentiometer
-- Red, Yellow, Green LEDs
-- Three 220 Ω resistor
 - Two buttons
-- USB-C to USB cable
+- USB-C to USB-C cable
 - Wiring (as needed)
 
 ### Pin map
@@ -35,7 +33,6 @@ The pin assignments are defined in
 | OLED RST | GPIO 17 |
 | OLED SPI bus | GPIO 18 SCK, 19 MISO, 23 MOSI |
 | Potentiometer | GPIO 34 |
-| Red / yellow / green LEDs | GPIO 2 / GPIO 4 / GPIO 15 |
 | Confirm button | GPIO 32 |
 | Cancel button | GPIO 33 |
 
@@ -45,24 +42,19 @@ The pin assignments are defined in
 Power off the ESP32 while wiring. Use the 3V3 pin for the breadboard's logic
 rail; do not connect 3.3 V devices to 5 V.
 
-#### Left breadboard: LEDs, buttons, potentiometer, buzzer, and OLED
+#### Left breadboard: buttons, potentiometer, buzzer, and OLED
 
 1. **Power rails:** Connect the ESP32 3V3 pin to the red (+) rail. Connect
    both ESP32 GND pins to the blue (–) rail.
-2. **LEDs:** For each LED, connect its GPIO pin through a 220 Ω resistor to
-   the LED's long leg (anode). Connect the short leg (flat side) to the GND
-   rail. Use red on D2 (GPIO 2), yellow on D4 (GPIO 4), and green on D15
-   (GPIO 15). Check the resistor value: a 220 kΩ resistor (red-red-black-
-   orange-brown) looks similar, but the 220 Ω resistor has a black fourth
-   band (red-red-black-black-brown). Measure it with a multimeter if unsure.
-3. **Buttons:** Place each button across the breadboard's center channel.
+2. **Buttons:** Place each button across the breadboard's center channel.
    Connect one leg to D32 (button 1) or D33 (button 2), and the diagonally
    opposite leg to GND. No external resistor is needed; the firmware enables
    the internal pull-up.
-4. **Potentiometer:** Connect the outer pins to 3V3 and GND (either order).
+3. **Potentiometer:** Connect the outer pins to 3V3 and GND (either order).
    Connect the middle pin (wiper) to D34.
   
    <img width="50%" height="50%" alt="ESP32 Breadboard-LEFT" src="pictures/ESP32 Breadboard-LEFT.png" />
+   Ignore the LEDs.
 
 #### Right breadboard: I²C sensor boards
 
@@ -101,9 +93,6 @@ connection is loose.
 - Button 2 on GPIO 33 cancels the current action.
 - The pet is marked as hot when the room is at or above 86°F and cold when
   it is below 64.4°F.
-- The board pin map reserves GPIO 2, GPIO 4, and GPIO 15 for red, yellow, and
-  green status LEDs. The current firmware does not yet configure or drive
-  these LEDs, so they do not currently indicate pet status.
 - The firmware also contains TLS MQTT, serial credential provisioning,
   retained status/public-key messages, and ATECC608A signing support.
 
